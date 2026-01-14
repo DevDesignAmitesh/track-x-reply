@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "X Reply Counter",
+  "version": "1.0",
+  "description": "Counts how many replies you post on X",
+  "permissions": ["storage"],
+  "host_permissions": ["https://x.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_title": "Reply Counter"
+  }
+}
